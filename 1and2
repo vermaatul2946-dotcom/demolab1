@@ -1,0 +1,86 @@
+docker --version
+
+sudo apt update
+
+sudo apt install apt-transport-https ca-certificates curl software-properties-common -y
+
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+sudo apt update
+
+sudo apt install docker-ce -y
+
+sudo systemctl start docker
+
+sudo systemctl enable docker
+
+docker --version
+
+sudo docker run hello-world
+
+nano my-python-app.py
+sudo systemctl stop docker
+
+sudo systemctl status docker
+
+docker build -t image-app .
+
+docker images
+
+docker run -d -p 5000:5000 --name container image-app
+
+goto browser localhost:5000
+
+
+
+docker --version
+
+mkdir my-python-app
+
+cd my-python-app
+
+nano app.py
+
+nano Dockerfile
+
+nano requirements.txt
+
+git init
+
+git config --global user.name "your-name"
+
+git config --global user.email "your-email@example.com"
+
+git add .
+
+git commit -m "initial commit"
+
+git remote add origin <repo-url>
+
+git branch -M main
+
+git push -u origin main
+
+sudo docker build -t my-python-app .
+
+sudo docker run -d -p 8000:5000 --name my-python-app-container my-python-app:latest
+
+docker logs -f my-python-app-container
+
+sudo docker login -u atulverma06
+
+docker push atulverma06/my-python-app
+
+sudo docker pull atulverma06/my-python-app:latest
+
+nano jenkins
+
+open jenkins browser
+
+sudo rm jenkins.war
+
+wget https://get.jenkins.io/war-stable/latest/jenkins.war
+
+java -jar jenkins.war --httpPort=8090
